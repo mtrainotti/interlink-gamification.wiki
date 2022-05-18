@@ -80,5 +80,11 @@ Here you can reach the Interlink Gamification [swagger](http://localhost:8080/sw
 - complete the task and assign points to the players
 `curl -X PUT "http://localhost:8080/interlink/game/6284bcea3b18c875d7d808a7`
 
+- get game players
+`curl -X GET "http://localhost:8080/interlink/game/6284bcea3b18c875d7d808a7/player" -H "accept: */*"`
+
+- get player status
+`curl -X GET "http://localhost:8080/interlink/game/6284bcea3b18c875d7d808a7/player/player_one" -H "accept: */*"`
+
 
 
