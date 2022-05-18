@@ -14,6 +14,29 @@ In particular, he/her can:
 - modify the thresholds points required to gain the different levels
 - add challenges
 
+
+
+# Getting started
+
+The project is based on: 
+- JDK 11
+- MongoDB 
+- Spring Boot 
+
+## Configuration
+You can set the following configuration parameter in application.yml file
+
+
+## Start up
+
+In order to start Interlink Gamification Engine, it is required to run the following command from the project root(profile specific).
+
+- Clone the project with `git clone <gitpath>`
+- Compile the project with `./mvnw clean install`
+- Start your MongoDB
+- Lanch the server with java -DstatsLoggerLevel=INFO -Dimport.dir=<your_import_folder> -jar target/gamification-<version>.jar --spring.profiles.active=no-sec
+
+## Game configuration
 In order to configure the Game you have to create a configuration file the template process which maps the Interlink Process Task to the points. 
 
 
@@ -207,26 +230,7 @@ The environment supports different games. The game must be defined using FBK Gam
   }
 }
 
-
-# Getting started
-
-The project is based on: 
-- JDK 11
-- MongoDB 
-- Spring Boot 
-
-## Configuration
-You can set the following configuration parameter in application.yml file
-
-
-## Start up
-
-In order to start Interlink Gamification Engine, it is required to run the following command from the project root(profile specific).
-
-- Clone the project with `git clone <gitpath>`
-- Compile the project with `./mvnw clean install`
-- Start your MongoDB
-- Lanch the server with java -jar target/gamification-<version>.jar
+You have to copy and put both those files in an IMPORT_FOLDER
 
 
 
