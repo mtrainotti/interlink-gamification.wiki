@@ -47,6 +47,7 @@ In order to start Interlink Gamification Engine, it is required to run the follo
 - Clone the project with `git clone <gitpath>`
 - Compile the project with `./mvnw clean install`
 - Start your MongoDB
+- Start Rabbit MQ
 - Lanch the server with java -DstatsLoggerLevel=INFO -Dimport.dir=<your_import_folder> -jar target/gamification-<version>.jar --spring.profiles.active=no-sec
 
 Here you can reach the Interlink Gamification [swagger](http://localhost:8080/swagger-ui.html)
