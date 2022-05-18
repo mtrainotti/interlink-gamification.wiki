@@ -14,8 +14,6 @@ In particular, he/her can:
 - modify the thresholds points required to gain the different levels
 - add challenges
 
-
-
 # Getting started
 
 The project is based on: 
@@ -24,8 +22,7 @@ The project is based on:
 - Spring Boot 
 
 ## Configuration
-You can set the following configuration parameter in application.yml file
-
+You can set the following configuration parameter in [application.yml](src/main/resources/application.yml)
 
 ## Start up
 
@@ -37,200 +34,15 @@ In order to start Interlink Gamification Engine, it is required to run the follo
 - Lanch the server with java -DstatsLoggerLevel=INFO -Dimport.dir=<your_import_folder> -jar target/gamification-<version>.jar --spring.profiles.active=no-sec
 
 ## Game configuration
-In order to configure the Game you have to create a configuration file the template process which maps the Interlink Process Task to the points. 
+In order to configure the Game you have to create a configuration file the template process which maps the Interlink Process Task to the points. In the following file a configuration example. 
 
-
-{
-
-    "gamification": {
-
-      "template" :
-      {
-        "_id" : "null",
-        "name" : "Game One",
-        "filename": "game_one.json",
-        "tagList" : [ 
-          "my_process_one", "my_process_two" 
-        ],
-        "taskList" : [ 
-          {
-            "id": "one",
-            "management" : 1000,
-            "development" : 30,
-            "exploitation" : 100,
-            "completed" : false,
-            "subtaskList" : []
-          }, 
-          {
-            "id": "two",
-            "management" : 40,
-            "development" : 100,
-            "exploitation" : 40,
-            "completed" : false,
-            "subtaskList" : [
-              {  
-                "id": "two-one",
-                "management" : 1000,
-                "development" : 30,
-                "exploitation" : 100,
-                "completed" : false
-              }
-  
-            ]
-          }
-        ]
-      }
-    }
-  }
-
+[Template](example/game_1.json)
 
 The environment supports different games. The game must be defined using FBK Gamification Engine Language. The following are the specification of the game described in the open chapter.
 
-{
+[Game](example/game_1.json)
 
-  "interlink": {
-
-    "game": {
-      "id": null,
-      "name": "gioco_1",
-      "owner": "long-rovereto",
-      "domain": "",
-      "actions": [
-        "update_player_points"
-      ],
-      "tasks": [],
-      "rules": null,
-      "concepts": [
-        {
-          "obj": {
-            "id": "1",
-            "name": "management",
-            "score": 0.0,
-            "periods": {
-              "weekly": {
-                "start": 1601071200000,
-                "end": null,
-                "period": 604800000,
-                "identifier": "weekly",
-                "capacity": 0,
-                "instances": {}
-              },
-              "daily": {
-                "start": 1601071200000,
-                "end": null,
-                "period": 86400000,
-                "identifier": "daily",
-                "capacity": 7,
-                "instances": {}
-              }
-            }
-          },
-          "type": "eu.trentorise.game.model.PointConcept"
-        },
-        {
-          "obj": {
-            "id": "1",
-            "name": "development",
-            "score": 0.0,
-            "periods": {
-              "weekly": {
-                "start": 1601071200000,
-                "end": null,
-                "period": 604800000,
-                "identifier": "weekly",
-                "capacity": 0,
-                "instances": {}
-              },
-              "daily": {
-                "start": 1601071200000,
-                "end": null,
-                "period": 86400000,
-                "identifier": "daily",
-                "capacity": 7,
-                "instances": {}
-              }
-            }
-          },
-          "type": "eu.trentorise.game.model.PointConcept"
-        },
-        {
-          "obj": {
-            "id": "1",
-            "name": "exploitation",
-            "score": 0.0,
-            "periods": {
-              "weekly": {
-                "start": 1601071200000,
-                "end": null,
-                "period": 604800000,
-                "identifier": "weekly",
-                "capacity": 0,
-                "instances": {}
-              },
-              "daily": {
-                "start": 1601071200000,
-                "end": null,
-                "period": 86400000,
-                "identifier": "daily",
-                "capacity": 7,
-                "instances": {}
-              }
-            }
-          },
-          "type": "eu.trentorise.game.model.PointConcept"
-        }
-      ],
-      "levels": [],
-      "expiration": 0,
-      "terminated": false,
-      "settings": {
-        "statisticsConfig": {
-          "development": "weekly",
-          "management": "weekly",
-          "exploitation": "weekly"
-        },
-        "challengeSettings": {
-          "disclosure": {
-            "startDate": 1591178400000,
-            "frequency": {
-              "value": 7,
-              "unit": "DAY"
-            }
-          }
-        }
-      }
-    },
-    "rules": [
-      {
-        "gameId": null,
-        "name": "update_development_points",
-        "id": null,
-        "content": "package eu.trentorise.game.model\n\nimport eu.trentorise.game.core.Utility;\n\n//declare any global variables here\nglobal Utility utils;\n\nrule \"update_development_points\"\nwhen\n    InputData( $development : data[\"development\"])\n    $pc : PointConcept(name == \"development\")\nthen\n    utils.log(\"apply \\'update development points\\'\");\n    Double development = $development != null ? (Double) $development : 0;\n\n    \n    $pc.setScore($pc.getScore() + development);\n    update($pc);\nend",
-        "inputStream": {}
-      },
-      {
-        "gameId": null,
-        "name": "update_management_points",
-        "id": null,
-        "content": "package eu.trentorise.game.model\n\nimport eu.trentorise.game.core.Utility;\n\n//declare any global variables here\nglobal Utility utils;\n\nrule \"update_management_points\"\nwhen\n    InputData( $management : data[\"management\"])\n    $pc : PointConcept(name == \"management\")\nthen\n    utils.log(\"apply \\'update management points\\'\");\n    Double management = $management != null ? (Double) $management : 0;\n\n    \n    $pc.setScore($pc.getScore() + management);\n    update($pc);\nend",
-        "inputStream": {}
-      },
-      {
-        "gameId": null,
-        "name": "update_exploitation_points",
-        "id": null,
-        "content": "package eu.trentorise.game.model\n\nimport eu.trentorise.game.core.Utility;\n\n//declare any global variables here\nglobal Utility utils;\n\nrule \"update_exploitation_points\"\nwhen\n    InputData( $exploitation : data[\"exploitation\"])\n    $pc : PointConcept(name == \"exploitation\")\nthen\n    utils.log(\"apply \\'update exploitation points\\'\");\n    Double exploitation = $exploitation != null ? (Double) $exploitation : 0;\n\n    \n    $pc.setScore($pc.getScore() + exploitation);\n    update($pc);\nend",
-        "inputStream": {}
-      }
-    ],
-    "challengeModels": []
-  }
-    
-    
-  }
-}
-
-You have to copy and put both those files in an IMPORT_FOLDER
+You have to copy and put both those files in <your_import_folder>
 
 
 
