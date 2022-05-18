@@ -20,18 +20,10 @@ The project is based on:
 - JDK 11
 - MongoDB 
 - Spring Boot 
+- RabbitMQ 3.9.13
 
 ## Configuration
 You can set the following configuration parameter in [application.yml](src/main/resources/application.yml)
-
-## Start up
-
-In order to start Interlink Gamification Engine, it is required to run the following command from the project root(profile specific).
-
-- Clone the project with `git clone <gitpath>`
-- Compile the project with `./mvnw clean install`
-- Start your MongoDB
-- Lanch the server with java -DstatsLoggerLevel=INFO -Dimport.dir=<your_import_folder> -jar target/gamification-<version>.jar --spring.profiles.active=no-sec
 
 ## Games and templates configuration
 In order to link a Interlink Process to a Game you have to create a template file which maps the Interlink Process Task to the points. In the following file a configuration example. 
@@ -44,6 +36,49 @@ The environment supports different games. The game must be defined using FBK Gam
 
 You have to copy and put both those files in <your_import_folder>
 
+# Security
+
+To be implemented
+
+# Start up
+
+In order to start Interlink Gamification Engine, it is required to run the following command from the project root(profile specific).
+
+- Clone the project with `git clone <gitpath>`
+- Compile the project with `./mvnw clean install`
+- Start your MongoDB
+- Lanch the server with java -DstatsLoggerLevel=INFO -Dimport.dir=<your_import_folder> -jar target/gamification-<version>.jar --spring.profiles.active=no-sec
+
+Here you can reach the Interlink Gamification [swagger](http://localhost:8080/swagger-ui.html)
+
+# Use example
+
+- refresh the template 
+`curl -X GET "http://localhost:8080/interlink/gametemplate/refresh" -H "accept: */*"`
+
+- get the template associate to a process type filtering it via tags
+`curl -X GET "http://localhost:8080/interlink/gametemplate/process1/list" -H "accept: */*"`
+
+- instantiate the game based on the template filtered
+`curl -X POST "http://localhost:8080/interlink/game/processId/my_process_id" -H "accept: */*" -H "Content-Type: application/json" -d "{\"id\":\"6284bc923b18c875d7d808a3\",\"name\":\"game_one\",\"processId\":null,\"tagList\":[\"process1\",\"process3\"],\"taskList\":[{\"id\":\"one\",\"management\":100,\"development\":30,\"exploitation\":100,\"completed\":false,\"subtaskList\":[],\"players\":[]},{\"id\":\"two\",\"management\":40,\"development\":100,\"exploitation\":40,\"completed\":false,\"subtaskList\":[],\"players\":[]},{\"id\":\"three\",\"management\":40,\"development\":100,\"exploitation\":40,\"completed\":false,\"subtaskList\":[],\"players\":[]}],\"active\":true,\"filename\":\"game_1.json\",\"description\":null}"`
+
+- get the game definition by process id
+`curl -X GET "http://localhost:8080/interlink/game/6284bcea3b18c875d7d808a7" -H "accept: */*"`
+
+- claim a task for player_one
+`curl -X PUT "http://localhost:8080/interlink/game/6284bcea3b18c875d7d808a7/task/one/claim" -H "accept: */*" -H "Content-Type: application/json" -d "{\"id\":\"player_one\",\"name\":\"player_one\"}"`
+
+- claim a task for player two
+`curl -X PUT "http://localhost:8080/interlink/game/6284bcea3b18c875d7d808a7/task/one/claim" -H "accept: */*" -H "Content-Type: application/json" -d "{\"id\":\"player_two\",\"name\":\"player_two\"}"`
+
+- get task status
+`curl -X GET "http://localhost:8080/interlink/game/6284bcea3b18c875d7d808a7/task/one" -H "accept: */*"`
+
+- update the task status assigning points to the players modifing the task payload
+`curl -X PUT "http://localhost:8080/interlink/game/6284bcea3b18c875d7d808a7/task" -H "accept: */*" -H "Content-Type: application/json" -d "{\"id\":\"one\",\"management\":100,\"development\":30,\"exploitation\":100,\"completed\":false,\"subtaskList\":[],\"players\":[{\"id\":null,\"name\":\"player_one\",\"management\":100,\"development\":0,\"exploitation\":0},{\"id\":null,\"name\":\"player_two\",\"management\":0,\"development\":30,\"exploitation\":100}]}"`
+
+- complete the task and assign points to the players
+`curl -X PUT "http://localhost:8080/interlink/game/6284bcea3b18c875d7d808a7`
 
 
 
