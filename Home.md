@@ -33,12 +33,12 @@ In order to start Interlink Gamification Engine, it is required to run the follo
 - Start your MongoDB
 - Lanch the server with java -DstatsLoggerLevel=INFO -Dimport.dir=<your_import_folder> -jar target/gamification-<version>.jar --spring.profiles.active=no-sec
 
-## Game configuration
-In order to configure the Game you have to create a configuration file the template process which maps the Interlink Process Task to the points. In the following file a configuration example. 
+## Games and templates configuration
+In order to link a Interlink Process to a Game you have to create a template file which maps the Interlink Process Task to the points. In the following file a configuration example. 
 
-[Template](example/game_1.json)
+[Template](example/template.json)
 
-The environment supports different games. The game must be defined using FBK Gamification Engine Language. The following are the specification of the game described in the open chapter.
+The environment supports different games. The game must be defined using FBK Gamification Engine Language. The following are the specification of the game default game.
 
 [Game](example/game_1.json)
 
