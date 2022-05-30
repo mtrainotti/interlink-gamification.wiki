@@ -20,7 +20,6 @@ The project is based on:
 - JDK 11
 - MongoDB 
 - Spring Boot 
-- RabbitMQ 3.9.13
 
 ## Configuration
 You can set the following configuration parameter in [application.yml](src/main/resources/application.yml)
